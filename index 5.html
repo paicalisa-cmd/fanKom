@@ -1,0 +1,1104 @@
+<!DOCTYPE html>
+<html lang="th">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>FAN</title>
+<link rel="icon" href="fan.jpg">
+<link rel="apple-touch-icon" href="fan.jpg">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Mitr:wght@400;500;600&family=Anuphan:wght@400;500;600;700&display=swap">
+<style>
+*{box-sizing:border-box;margin:0}
+body{font-family:"Anuphan",system-ui,sans-serif;line-height:1.55;-webkit-font-smoothing:antialiased;background:#111318;color:#eee;height:100dvh;overflow:hidden}
+button,input{font:inherit;color:inherit;border:0;border-radius:20px;padding:10px 14px;background:#262a33}
+button{cursor:pointer}
+.primary{background:linear-gradient(45deg,#7b3ff2,#e1306c)}
+[hidden]{display:none!important}
+#login{height:100%;overflow-y:auto;display:flex;padding:16px;background:radial-gradient(circle at top,#2b1b52,#111318 65%)}
+.card{margin:auto;width:100%;max-width:360px;background:#181b22;border-radius:24px;padding:24px;text-align:center;box-shadow:0 20px 60px #0008}
+.logo{font-size:44px}
+#authForm,#verify{display:flex;flex-direction:column;gap:10px;padding:0;margin-top:14px}
+.tabs{display:flex;background:#111318;border-radius:22px;padding:3px}
+.tabs button{flex:1;background:none}
+.tabs button.on{background:#2d323d}
+label{font-size:13px;text-align:left;color:#aaa}
+.link{background:none;color:#a98bff;font-size:14px}
+#err{margin-top:12px;font-size:14px;color:#ffb4c0}
+button:disabled{opacity:.5}
+#app{display:grid;grid-template-columns:72px 240px 1fr 220px;grid-template-rows:100%;height:100%}
+#nav{display:contents}
+#rail{background:#0b0c10;padding:10px 0;display:flex;flex-direction:column;align-items:center;gap:8px;overflow-y:auto}
+.srv{flex:none;width:48px;height:48px;border-radius:24px;padding:0;transition:border-radius .15s;font-weight:700}
+.srv:hover,.srv.on{border-radius:14px;background:#6d46e8}
+aside{background:#181b22;display:flex;flex-direction:column;min-height:0}
+aside h2,header{height:50px;flex:none;border-bottom:1px solid #0b0c10;display:flex;align-items:center;gap:8px;padding:0 12px;font-size:15px}
+#list,#members{overflow-y:auto;flex:1;padding:8px}
+h3{font-size:12px;color:#888;margin:12px 6px 4px}
+.item{display:flex;align-items:center;gap:8px;width:100%;text-align:left;background:none;border-radius:8px;padding:7px 8px;color:#aaa}
+.item:hover,.item.on{background:#2d323d;color:#fff}
+#me{display:flex;align-items:center;gap:8px;padding:8px;background:#111318}
+#me>span:nth-child(2){flex:1;overflow:hidden;text-overflow:ellipsis}
+.av{flex:none;width:34px;height:34px;border-radius:50%;object-fit:cover;background:#6d46e8;display:grid;place-content:center;font-weight:700;color:#fff}
+.who{position:relative;display:flex}
+.who.online::after{content:"";position:absolute;right:-1px;bottom:-1px;width:11px;height:11px;border-radius:50%;background:#3ac46b;border:2px solid #181b22}
+.off{opacity:.45}
+main{display:flex;flex-direction:column;min-width:0;min-height:0}
+#title{flex:1;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+#msgs{flex:1;overflow-y:auto;padding:8px 0}
+.m{position:relative;display:flex;gap:12px;padding:1px 16px;min-height:24px}
+.m:hover{background:#171a20}
+.m.head{margin-top:14px}
+.gap{width:34px;flex:none}
+.body{min-width:0;flex:1;overflow-wrap:anywhere;white-space:pre-wrap}
+.body small{color:#777;font-size:11px;margin-left:6px}
+.quote{font-size:13px;color:#999;border-left:2px solid #555;padding-left:6px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.body img{max-width:min(100%,360px);max-height:300px;border-radius:8px;display:block}
+.tools{display:none;position:absolute;right:12px;top:-12px;background:#262a33;border-radius:8px;z-index:1}
+.m:hover .tools,.m.sel .tools{display:flex}
+.tools button,.like{background:none;padding:4px 8px}
+.like{display:block;background:#262a33;font-size:12px;padding:1px 8px}
+#typing{height:18px;font-size:12px;color:#999;padding:0 16px}
+#replying{display:flex;justify-content:space-between;padding:4px 16px;font-size:13px;background:#181b22}
+#form{display:flex;gap:8px;padding:0 12px 12px}
+#text{flex:1;min-width:0;border-radius:10px}
+.menu,#showMembers{display:none}
+#social{flex:1;overflow-y:auto;padding:12px}
+.col{width:100%;max-width:470px;margin:0 auto;display:flex;flex-direction:column;gap:14px}
+.stories{display:flex;gap:10px;overflow-x:auto;padding-bottom:4px}
+.story{flex:none;width:68px;background:none;padding:0;font-size:12px;display:flex;flex-direction:column;align-items:center;gap:4px}
+.story .av{width:58px;height:58px;border:3px solid #e1306c}
+.post form{display:flex;gap:8px;padding:8px}
+video,iframe.yt{width:100%;max-height:480px;aspect-ratio:16/9;border:0;border-radius:8px;background:#000;display:block}
+.body video,.body iframe.yt{max-width:420px}
+textarea{font:inherit;color:inherit;background:#262a33;border:0;border-radius:14px;padding:12px;resize:vertical;width:100%}
+.tile{aspect-ratio:1;overflow:hidden;background:#262a33;padding:6px;font-size:12px;cursor:pointer;overflow-wrap:anywhere}
+.videos{display:grid;grid-template-columns:repeat(auto-fill,minmax(200px,1fr));gap:12px}
+.videos button{background:none;padding:0;border-radius:8px;text-align:left}
+.videos img{width:100%;aspect-ratio:16/9;object-fit:cover;border-radius:8px;background:#262a33}
+.post{background:#181b22;border-radius:14px;overflow:hidden}
+.row{display:flex;align-items:center;gap:8px;padding:8px}
+.row .grow{flex:1;min-width:0;text-align:left}
+.post>img{width:100%;display:block;max-height:560px;object-fit:contain;background:#000}
+.post p{padding:0 12px 8px;overflow-wrap:anywhere;font-size:14px}
+.grid{display:grid;grid-template-columns:repeat(3,1fr);gap:3px}
+.grid img{width:100%;aspect-ratio:1;object-fit:cover;cursor:pointer}
+.stats{text-align:center}
+#viewer{position:fixed;inset:0;background:#000e;z-index:9;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:10px;padding:16px}
+#viewer img{max-width:100%;max-height:75vh}
+#app:has(#right[hidden]) main{grid-column:3/-1}
+@media(max-width:900px){
+ #app{grid-template-columns:72px 220px 1fr}
+ #right{position:fixed;inset:0 0 0 auto;width:220px;z-index:3;transform:translateX(100%)}
+ #right.open{transform:none}
+ #showMembers:not([hidden]){display:block}
+}
+@media(max-width:640px){
+ #app{grid-template-columns:1fr}
+ #app main,#app:has(#right[hidden]) main{grid-column:1}
+ #nav{display:grid;grid-template-columns:72px 1fr;grid-template-rows:100%;position:fixed;inset:0 15% 0 0;z-index:2;transform:translateX(-100%);transition:.2s}
+ #nav.open{transform:none}
+ .menu{display:block}
+}
+h1,h2,h3,b,.primary{font-family:"Mitr","Anuphan",sans-serif}
+button{transition:filter .15s,transform .05s}
+button:hover{filter:brightness(1.15)}
+button:active{transform:scale(.97)}
+:focus-visible{outline:2px solid #a98bff;outline-offset:2px}
+#voice{flex:none;max-height:55%;overflow-y:auto;padding:10px;display:flex;flex-direction:column;gap:6px;background:#12141a;border-top:1px solid #262a33}
+#voice>*{flex:none}
+#voice input[type=range],#voice meter,#voice select{width:100%;padding:0;accent-color:#8b5cf6}
+#voice select{font:inherit;color:inherit;background:#262a33;border:0;border-radius:8px;padding:6px}
+.pair{display:flex;gap:6px}
+.pair button{flex:1;padding:6px;font-size:13px}
+
+/* ===== ธีม ===== */
+:root{--bg:#0e0f17;--side:#141622;--card:#1a1d2b;--hover:#242839;--line:#ffffff12;--text:#eef0f8;--mute:#9298b0;--accent:#7c6cff;--grad:linear-gradient(135deg,#7c6cff,#d45bd0 55%,#ff7a85);color-scheme:dark}
+body{background:var(--bg);color:var(--text)}
+button,input,select,textarea{background:var(--hover)}
+input,textarea{border:1px solid var(--line)}
+input:focus,textarea:focus{outline:0;border-color:var(--accent);box-shadow:0 0 0 3px #7c6cff33}
+.primary{background:var(--grad);color:#fff;font-weight:600;box-shadow:0 6px 18px #7c6cff40}
+*{scrollbar-width:thin;scrollbar-color:#ffffff1f transparent}
+#rail{background:#090a10;gap:10px}
+.srv{display:grid;place-content:center;background:var(--card)}
+.srv:hover,.srv.on{background:var(--grad);border-radius:16px;box-shadow:0 6px 16px #7c6cff55}
+.srv svg{width:22px;height:22px;fill:none;stroke:currentColor;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round}
+aside{background:var(--side)}
+aside h2,header{height:56px;border-color:var(--line);font-family:"Mitr",sans-serif;font-size:16px}
+.item{border-radius:12px;padding:9px 10px;color:var(--mute)}
+.item:hover{background:var(--hover);color:var(--text)}
+.item.on{background:linear-gradient(90deg,#7c6cff38,#7c6cff10);color:#fff;box-shadow:inset 3px 0 var(--accent)}
+h3{color:var(--mute);font-weight:500}
+#me{margin:8px;border-radius:16px;background:var(--card)}
+.av{background:var(--grad)}
+.who.online::after{border-color:var(--side)}
+.m{padding:2px 20px;border-radius:0}
+.m:hover{background:#ffffff08}
+.body small,#typing,.quote{color:var(--mute)}
+.tools{background:var(--card);border:1px solid var(--line);box-shadow:0 8px 20px #0006}
+#form{margin:0 16px 14px;padding:6px;gap:6px;background:var(--card);border:1px solid var(--line);border-radius:18px}
+#form input{background:none;border:0;box-shadow:none}
+#msgs:empty{justify-content:center;align-items:center;color:var(--mute)}
+#msgs:empty::before{content:"";width:140px;height:140px;border-radius:50%;background:url(fan.jpg) center/cover;margin-bottom:10px}
+#msgs:empty::after{content:"ยังไม่มีข้อความ มาเริ่มคุยกันเลย"}
+#msgs{display:flex;flex-direction:column}
+.m{flex:none}
+#msgs:not(:empty)>:first-child{margin-top:auto}
+#social{padding:18px 12px}
+.post{background:var(--card);border:1px solid var(--line);border-radius:20px;box-shadow:0 10px 30px #0004;flex:none}
+.post .row{padding:12px}
+.post>p{font-size:15px;padding:0 16px 12px}
+.post video,.post iframe.yt{border-radius:0}
+textarea{background:var(--hover)}
+.story .av{border:0;padding:3px;background:var(--grad)}
+.story span.av{background:var(--grad)}
+.link{color:#b4a9ff;background:none}
+.videos button{transition:transform .15s}
+.videos button:hover{transform:translateY(-3px)}
+#voice{background:var(--card);margin:0 8px;border:1px solid #3ac46b55;border-radius:16px}
+#login{background:radial-gradient(60% 50% at 15% 10%,#7c6cff55,transparent),radial-gradient(55% 45% at 90% 90%,#ff7a8540,transparent),var(--bg)}
+.card{background:#1a1d2bd9;backdrop-filter:blur(16px);border:1px solid var(--line);border-radius:28px;padding:32px 26px}
+.card h1{font-size:32px;background:var(--grad);-webkit-background-clip:text;background-clip:text;color:transparent}
+img.logo{width:132px;height:132px;border-radius:50%;object-fit:cover;background:#fff;box-shadow:0 0 0 4px #7c6cff,0 10px 30px #0006;margin-bottom:8px}
+.tagline{color:var(--mute);font-size:14px}
+.card input:not([type=checkbox]),.card button{border-radius:14px;padding:12px 14px}
+.card .tabs button{padding:8px}
+.card .tabs{background:var(--bg);border-radius:16px}
+/* ตัวอักษร */
+body{font-size:16px;line-height:1.65;text-rendering:optimizeLegibility;font-kerning:normal}
+h1,h2,h3,b,.primary{font-weight:500}
+h3{font-size:13px}
+.body{line-height:1.7}
+.body b{font-size:15.5px}
+.body small,.quote,#typing{font-size:12.5px}
+.item{font-size:15px;font-weight:500}
+input,textarea,select{font-size:16px}
+.card h1{font-weight:600;line-height:1.4}
+@media(prefers-reduced-motion:reduce){*{transition:none!important}}
+/* ===== ธีมดำขาว ===== */
+:root{--bg:#0a0a0a;--side:#101010;--card:#161616;--hover:#242424;--line:#ffffff22;--text:#f4f4f4;--mute:#9a9a9a;--accent:#fff;--grad:linear-gradient(135deg,#fff,#cfcfcf)}
+#rail{background:#000;border-right:1px solid var(--line)}
+input:focus,textarea:focus{box-shadow:0 0 0 3px #ffffff30}
+:focus-visible{outline-color:#fff}
+.primary,.srv:hover,.srv.on,span.av,.story span.av{color:#000}
+.primary{box-shadow:4px 4px 0 #ffffff30}
+.srv:hover,.srv.on{box-shadow:0 0 0 2px #000,0 0 0 3px #fff}
+.item.on{background:#fff;color:#000;box-shadow:4px 4px 0 #ffffff30}
+.link{color:#fff;text-underline-offset:3px}
+.story .av{box-shadow:0 0 0 2px #000,0 0 0 4px #fff;margin:4px}
+.who.online::after{background:#fff}
+#voice{border-color:#fff}
+#voice input[type=range],#voice meter,#voice input[type=checkbox],input[type=checkbox]{accent-color:#fff}
+#voice select,.like,#replying,.videos img,.tile{background:var(--hover);color:var(--text)}
+.like{filter:grayscale(1)}
+.me .b{background:#333}
+#list,#voice button,.tools,.post .row .link,#pic,#showMembers{filter:grayscale(1)}
+/* ลายเส้นทแยงแบบเสื้อโค้ต + เม็ดฝน */
+main{background:repeating-linear-gradient(105deg,transparent 0 22px,#ffffff06 22px 23px),var(--bg)}
+aside{background:repeating-linear-gradient(90deg,transparent 0 13px,#ffffff05 13px 14px),var(--side)}
+aside h2,header{border-bottom:3px double #ffffff55;letter-spacing:.04em}
+h3::before{content:"✦ "}
+h3::after{content:"";display:block;border-top:1px dashed var(--line);margin-top:4px}
+.post{border:1px solid #fff;border-radius:6px;box-shadow:6px 6px 0 #ffffff1c}
+#login{background:repeating-linear-gradient(105deg,transparent 0 34px,#ffffff0d 34px 35px),radial-gradient(circle at 50% 0,#333,#000 70%)}
+.card{position:relative;background:#0d0d0df2;border:1px solid #fff;border-radius:8px;box-shadow:10px 10px 0 #fff}
+.card::before{content:"";position:absolute;inset:7px;border:1px solid #ffffff40;border-radius:4px;pointer-events:none}
+.card h1{background:none;color:#fff;letter-spacing:.35em;padding-left:.35em}
+.card input:not([type=checkbox]),.card button,.card .tabs{border-radius:4px}
+.card .tabs button.on{background:#fff;color:#000}
+.card .link{color:#ddd}
+img.logo{box-shadow:0 0 0 3px #000,0 0 0 5px #fff;filter:grayscale(1)}
+.tagline::before,.tagline::after{content:" ✦ "}
+#msgs:empty::before{filter:grayscale(1);box-shadow:0 0 0 3px #000,0 0 0 5px #fff}
+#emojis{display:flex;flex-wrap:wrap;gap:2px;padding:4px 16px}
+#emojis button{background:none;font-size:22px;padding:4px 7px}
+#search{margin:8px 16px 0}
+#form button{flex:none}
+#form input{min-width:0}
+#mic.rec{background:#fff;color:#000;animation:pulse 1s infinite alternate}
+@keyframes pulse{to{opacity:.45}}
+.body audio{display:block;max-width:100%;filter:grayscale(1)}
+@media(max-width:640px){#form{margin:0 6px 8px;gap:2px}#form button{padding:10px}}
+</style>
+</head>
+<body>
+<div id="login">
+  <div class="card">
+    <img class="logo" src="fan.jpg" alt="ตัวประจำเว็บ FAN">
+    <h1>FAN</h1>
+    <p class="tagline">แชต คุยเสียง แชร์รูปและวิดีโอกับเพื่อน</p>
+    <form id="authForm">
+      <div class="tabs">
+        <button type="button" id="tabIn" class="on">เข้าสู่ระบบ</button>
+        <button type="button" id="tabUp">สมัครสมาชิก</button>
+      </div>
+      <input id="uname" placeholder="ชื่อผู้ใช้ (a-z 0-9 _)" autocomplete="username" hidden>
+      <input id="ident" placeholder="ชื่อผู้ใช้ หรือ อีเมล" autocomplete="email" required>
+      <input id="pass" type="password" placeholder="รหัสผ่าน" autocomplete="current-password" required>
+      <input id="pass2" type="password" placeholder="ยืนยันรหัสผ่าน" autocomplete="new-password" hidden>
+      <label><input type="checkbox" id="show"> แสดงรหัสผ่าน</label>
+      <button class="primary" id="submit">เข้าสู่ระบบ</button>
+      <button type="button" class="link" id="forgot">ลืมรหัสผ่าน?</button>
+    </form>
+    <div id="verify" hidden>
+      <p>ส่งลิงก์ยืนยันไปที่ <b id="vmail"></b> แล้ว<br>เช็กกล่องจดหมายและสแปม</p>
+      <button class="primary" id="checked">ยืนยันแล้ว เข้าใช้งาน</button>
+      <button id="resend">ส่งอีเมลอีกครั้ง</button>
+      <button class="link" id="back">ออกจากระบบ</button>
+    </div>
+    <p id="err" role="alert"></p>
+  </div>
+</div>
+<div id="app" hidden>
+  <div id="nav">
+    <div id="rail"></div>
+    <aside>
+      <h2 id="sname"></h2>
+      <div id="list"></div>
+      <div id="voice" hidden></div>
+      <div id="me"></div>
+    </aside>
+  </div>
+  <main>
+    <header><button class="menu" id="menu" aria-label="เมนู">☰</button><b id="title"></b>
+      <button id="findBtn" hidden aria-label="ค้นหาในแชต">🔍</button><button id="bell" aria-label="เปิดการแจ้งเตือน">🔔</button>
+      <button id="showMembers" hidden aria-label="สมาชิก">👥</button></header>
+    <input id="search" type="search" placeholder="ค้นหาข้อความในห้องนี้" hidden>
+    <div id="social" hidden></div>
+    <div id="msgs"></div>
+    <div id="typing"></div>
+    <div id="replying" hidden><span></span><button class="link" id="cancelReply">✕</button></div>
+    <div id="emojis" hidden></div>
+    <form id="form">
+      <button type="button" id="pic" aria-label="ส่งรูปหรือวิดีโอ">➕</button>
+      <input type="file" id="file" accept="image/*,video/*" hidden>
+      <input id="text" placeholder="ส่งข้อความ..." maxlength="2000" autocomplete="off">
+      <button type="button" id="emo" aria-label="อีโมจิ">😊</button>
+      <button type="button" id="mic" aria-label="อัดข้อความเสียง">🎤</button>
+      <button class="primary">ส่ง</button>
+    </form>
+  </main>
+  <div id="viewer" hidden></div>
+  <input type="file" id="upload" accept="image/*" hidden>
+  <aside id="right"><h2>สมาชิก</h2><div id="members"></div></aside>
+</div>
+
+<script type="module">
+import {initializeApp} from "https://www.gstatic.com/firebasejs/10.12.2/firebase-app.js";
+import {getAuth,signOut,onAuthStateChanged,createUserWithEmailAndPassword,signInWithEmailAndPassword,sendEmailVerification,sendPasswordResetEmail,updateProfile,deleteUser} from "https://www.gstatic.com/firebasejs/10.12.2/firebase-auth.js";
+import {getFirestore,collection,doc,getDoc,where,setDoc,addDoc,updateDoc,deleteDoc,onSnapshot,query,orderBy,limitToLast,serverTimestamp,arrayUnion,arrayRemove} from "https://www.gstatic.com/firebasejs/10.12.2/firebase-firestore.js";
+
+import * as config from "./config.js";
+import {createVoice} from "./voice.js";
+const {firebaseConfig} = config;
+
+const $ = id => document.getElementById(id);
+if (firebaseConfig.apiKey === "PASTE_HERE") {
+  $("err").textContent = "ยังไม่ได้ใส่ค่าใน config.js";
+  document.querySelectorAll("#authForm button").forEach(b => b.disabled = true);
+  throw new Error("missing config");
+}
+const app = initializeApp(firebaseConfig);
+const auth = getAuth(app), db = getFirestore(app);
+auth.languageCode = "th";
+let voice, me, path, stopMsgs, stopChannels, replyTo, stops = [], beat;
+let users = {}, servers = [], channels = [], server = null, lastDocs = [], lastTyped = 0;
+
+const fail = e => alert("ผิดพลาด: " + e.message);
+const MSG = {
+  "auth/invalid-credential": "ชื่อ/อีเมล หรือรหัสผ่านไม่ถูกต้อง",
+  "auth/email-already-in-use": "อีเมลนี้สมัครแล้ว",
+  "auth/invalid-email": "อีเมลไม่ถูกต้อง",
+  "auth/weak-password": "รหัสผ่านสั้นเกินไป",
+  "auth/too-many-requests": "ลองบ่อยเกินไป รอสักครู่"
+};
+const say = t => $("err").textContent = t;
+const authFail = e => say(MSG[e.code] || "ผิดพลาด: " + e.message);
+const verified = u => u.emailVerified;
+let signup = false;
+
+function mode(up) {
+  signup = up;
+  $("tabIn").classList.toggle("on", !up);
+  $("tabUp").classList.toggle("on", up);
+  $("uname").hidden = $("pass2").hidden = !up;
+  $("uname").required = $("pass2").required = up;
+  $("forgot").hidden = up;
+  $("ident").placeholder = up ? "อีเมล" : "ชื่อผู้ใช้ หรือ อีเมล";
+  $("submit").textContent = up ? "สมัครสมาชิก" : "เข้าสู่ระบบ";
+  say("");
+}
+$("tabIn").onclick = () => mode(false);
+$("tabUp").onclick = () => mode(true);
+$("show").onchange = () => $("pass").type = $("pass2").type = $("show").checked ? "text" : "password";
+
+async function toEmail(v) {
+  if (v.includes("@")) return v;
+  const name = v.toLowerCase();
+  const snap = /^[a-z0-9_]{3,20}$/.test(name) && await getDoc(doc(db, "usernames", name));
+  if (!snap || !snap.exists()) throw {code: "auth/invalid-credential"};
+  return snap.data().email;
+}
+
+async function register() {
+  const name = $("uname").value.trim().toLowerCase(), email = $("ident").value.trim(), pass = $("pass").value;
+  if (!/^[a-z0-9_]{3,20}$/.test(name)) return say("ชื่อผู้ใช้ต้องมี 3-20 ตัว ใช้ a-z 0-9 _");
+  if (pass.length < 8) return say("รหัสผ่านต้องมีอย่างน้อย 8 ตัว");
+  if (pass !== $("pass2").value) return say("รหัสผ่านไม่ตรงกัน");
+  if ((await getDoc(doc(db, "usernames", name))).exists()) return say("ชื่อนี้มีคนใช้แล้ว");
+  const {user} = await createUserWithEmailAndPassword(auth, email, pass);
+  try {
+    await setDoc(doc(db, "usernames", name), {uid: user.uid, email: user.email});
+  } catch (e) {
+    await deleteUser(user);
+    throw e;
+  }
+  await updateProfile(user, {displayName: name});
+  await sendEmailVerification(user);
+}
+
+$("authForm").onsubmit = async e => {
+  e.preventDefault();
+  say("");
+  $("submit").disabled = true;
+  try {
+    if (signup) await register();
+    else await signInWithEmailAndPassword(auth, await toEmail($("ident").value.trim()), $("pass").value);
+  } catch (e) { authFail(e); }
+  $("submit").disabled = false;
+};
+$("forgot").onclick = async () => {
+  const v = $("ident").value.trim();
+  if (!v) return say("กรอกชื่อผู้ใช้หรืออีเมลก่อน");
+  try {
+    await sendPasswordResetEmail(auth, await toEmail(v));
+    say("ถ้ามีบัญชีนี้ ระบบจะส่งลิงก์ตั้งรหัสใหม่ไปทางอีเมล");
+  } catch (e) { authFail(e); }
+};
+$("resend").onclick = () => sendEmailVerification(auth.currentUser).then(() => say("ส่งแล้ว"), authFail);
+$("checked").onclick = async () => {
+  try {
+    await auth.currentUser.reload();
+    if (!auth.currentUser.emailVerified) return say("ยังไม่ได้ยืนยัน กดลิงก์ในอีเมลก่อน");
+    await auth.currentUser.getIdToken(true);
+    location.reload();
+  } catch (e) { authFail(e); }
+};
+$("back").onclick = () => signOut(auth);
+$("menu").onclick = () => $("nav").classList.toggle("open");
+$("showMembers").onclick = () => $("right").classList.toggle("open");
+
+function el(tag, cls, text) {
+  const e = document.createElement(tag);
+  if (cls) e.className = cls;
+  if (text) e.textContent = text;
+  return e;
+}
+function btn(cls, text, fn, label) {
+  const b = el("button", cls, text);
+  b.type = "button"; b.onclick = fn;
+  if (label) { b.title = label; b.setAttribute("aria-label", label); }
+  return b;
+}
+const ICONS = {
+  "ฟีด": "M3 11l9-8 9 8M5 10v10h14V10M10 20v-6h4v6",
+  "วิดีโอ": "M3 6h18v12H3zM10 9l5 3-5 3z",
+  "ข้อความส่วนตัว": "M4 5h16v11H9l-5 4z",
+  "สร้างเซิร์ฟเวอร์": "M12 5v14M5 12h14",
+  "เข้าร่วมด้วยรหัสเชิญ": "M9 15l6-6M10 6l2-2a5 5 0 017 7l-2 2M14 18l-2 2a5 5 0 01-7-7l2-2"
+};
+function icon(button) {
+  const d = ICONS[button.title];
+  if (!d) return button;
+  const ns = "http://www.w3.org/2000/svg", svg = document.createElementNS(ns, "svg"), p = document.createElementNS(ns, "path");
+  svg.setAttribute("viewBox", "0 0 24 24"); p.setAttribute("d", d); svg.append(p);
+  button.replaceChildren(svg);
+  return button;
+}
+function avatar(name, src) {
+  if (!src) return el("span", "av", (name || "?")[0].toUpperCase());
+  const i = el("img", "av");
+  i.src = src; i.alt = ""; i.referrerPolicy = "no-referrer";
+  return i;
+}
+const millis = t => t?.toMillis ? t.toMillis() : Date.now();
+const online = u => u?.seen === null || (!!u?.seen?.toMillis && Date.now() - u.seen.toMillis() < 150000);
+function person(id) {
+  const u = users[id] || {name: "..."};
+  const w = el("span", "who" + (online(u) ? " online" : ""));
+  w.append(avatar(u.name, u.avatar || u.photo));
+  return [w, el("span", "", u.name)];
+}
+
+function drawRail() {
+  const home = btn("srv" + (server || view ? "" : " on"), "💬", () => selectServer(null), "ข้อความส่วนตัว");
+  $("rail").replaceChildren(
+    btn("srv" + (view && view !== "videos" ? " on" : ""), "📸", showFeed, "ฟีด"),
+    btn("srv" + (view === "videos" ? " on" : ""), "▶️", showVideos, "วิดีโอ"),
+    home,
+    ...servers.map(v => btn("srv" + (server?.id === v.id ? " on" : ""), v.name.slice(0, 2), () => selectServer(v.id), v.name)),
+    btn("srv", "＋", createServer, "สร้างเซิร์ฟเวอร์"),
+    btn("srv", "🔗", joinServer, "เข้าร่วมด้วยรหัสเชิญ"));
+  [...$("rail").children].forEach(icon);
+}
+function drawList() {
+  $("sname").textContent = view ? "ฟีด" : server ? server.name : "ข้อความส่วนตัว";
+  const list = $("list");
+  list.replaceChildren();
+  if (view) {
+    list.append(btn("item", "🏠 หน้าฟีด", showFeed), btn("item", "▶️ วิดีโอ", showVideos), btn("item", "👤 โปรไฟล์ของฉัน", () => showProfile(me.uid)));
+    return;
+  }
+  if (!server) {
+    for (const id of Object.keys(users).filter(id => id !== me.uid)) {
+      const p = `dms/${[me.uid, id].sort().join("_")}/messages`;
+      const b = btn("item" + (p === path ? " on" : ""), "", () => open(p, "@ " + users[id].name));
+      b.append(...person(id)); list.append(b);
+    }
+    return;
+  }
+  list.append(btn("item", "📋 คัดลอกรหัสเชิญ", () => prompt("ส่งรหัสนี้ให้เพื่อน", server.id)));
+  list.append(el("h3", "", "ห้องเสียง"));
+  const vs = server;
+  list.append(btn("item" + (voice?.server === vs.id ? " on" : ""), "🔊 คุยด้วยเสียง", async () => {
+    await voice.join(vs.id, vs.name); drawList();
+  }));
+  list.append(el("h3", "", "ช่องข้อความ"));
+  for (const c of channels) {
+    const p = `servers/${server.id}/channels/${c.id}/messages`;
+    list.append(btn("item" + (p === path ? " on" : ""), "# " + c.name, () => open(p, "# " + c.name)));
+  }
+  if (server.owner === me.uid) list.append(btn("item", "＋ สร้างช่อง", createChannel));
+  else list.append(btn("item", "🚪 ออกจากเซิร์ฟเวอร์", leaveServer));
+}
+function drawMembers() {
+  $("right").hidden = $("showMembers").hidden = !server;
+  if (!server) return;
+  const ids = server.members;
+  const row = id => {
+    const d = el("div", "item" + (online(users[id]) ? "" : " off"));
+    d.append(...person(id));
+    if (id === server.owner) d.append(el("span", "", "👑"));
+    return d;
+  };
+  const on = ids.filter(id => online(users[id])), off = ids.filter(id => !online(users[id]));
+  $("members").replaceChildren(el("h3", "", "ออนไลน์ — " + on.length), ...on.map(row),
+    el("h3", "", "ออฟไลน์ — " + off.length), ...off.map(row));
+}
+function drawMe() {
+  $("me").replaceChildren(...person(me.uid), btn("link", "ออก", async () => {
+    await setDoc(doc(db, "users", me.uid), {seen: 0, typing: null}, {merge: true}).catch(() => {});
+    await voice?.leave();
+    signOut(auth);
+  }));
+}
+function drawTyping() {
+  const names = Object.entries(users)
+    .filter(([id, u]) => id !== me.uid && u.typing?.path === path && Date.now() - u.typing.at < 5000)
+    .map(([, u]) => u.name);
+  $("typing").textContent = names.length ? names.join(", ") + " กำลังพิมพ์..." : "";
+}
+function redraw() { drawRail(); drawList(); drawMembers(); drawMe(); drawTyping(); }
+
+function selectServer(id) {
+  stopChannels?.(); stopChannels = null;
+  leaveSocial();
+  server = servers.find(v => v.id === id) || null;
+  channels = [];
+  close();
+  redraw();
+  if (!server) return;
+  let first = true;
+  stopChannels = onSnapshot(query(collection(db, "servers", id, "channels"), orderBy("at")), s => {
+    channels = s.docs.map(d => ({id: d.id, ...d.data()}));
+    drawList();
+    if (first && channels[0]) {
+      first = false;
+      open(`servers/${id}/channels/${channels[0].id}/messages`, "# " + channels[0].name);
+    }
+  }, fail);
+}
+async function createServer() {
+  const name = prompt("ชื่อเซิร์ฟเวอร์")?.trim().slice(0, 40);
+  if (!name) return;
+  try {
+    const ref = await addDoc(collection(db, "servers"), {name, owner: me.uid, members: [me.uid]});
+    await addDoc(collection(ref, "channels"), {name: "ทั่วไป", at: serverTimestamp()});
+    if (!servers.some(v => v.id === ref.id)) servers.push({id: ref.id, name, owner: me.uid, members: [me.uid]});
+    selectServer(ref.id);
+  } catch (e) { fail(e); }
+}
+async function joinServer() {
+  const code = prompt("วางรหัสเชิญ")?.trim();
+  if (!code || code.includes("/")) return;
+  try {
+    const ref = doc(db, "servers", code);
+    let snap = await getDoc(ref);
+    if (!snap.exists()) return alert("ไม่พบเซิร์ฟเวอร์");
+    if (!snap.data().members.includes(me.uid)) await updateDoc(ref, {members: arrayUnion(me.uid)});
+    snap = await getDoc(ref);
+    if (!servers.some(v => v.id === code)) servers.push({id: code, ...snap.data()});
+    selectServer(code);
+  } catch (e) { fail(e); }
+}
+async function leaveServer() {
+  if (!confirm("ออกจากเซิร์ฟเวอร์นี้?")) return;
+  const id = server.id;
+  if (voice?.server === id) await voice.leave();
+  selectServer(null);
+  await updateDoc(doc(db, "servers", id), {members: arrayRemove(me.uid)}).catch(fail);
+}
+function createChannel() {
+  const name = prompt("ชื่อช่อง")?.trim().slice(0, 40);
+  if (name) addDoc(collection(db, "servers", server.id, "channels"), {name, at: serverTimestamp()}).catch(fail);
+}
+
+function close() {
+  stopMsgs?.(); stopMsgs = null; path = null; lastDocs = [];
+  setReply(null);
+  $("msgs").replaceChildren();
+  stopRecording(true);
+  $("search").value = ""; $("search").hidden = $("emojis").hidden = $("findBtn").hidden = true;
+  $("title").textContent = server ? "" : "เลือกเพื่อนเพื่อเริ่มคุย";
+  $("form").hidden = true;
+}
+function open(p, label) {
+  close();
+  path = p;
+  $("form").hidden = false;
+  $("findBtn").hidden = false;
+  $("title").textContent = label;
+  $("nav").classList.remove("open");
+  drawList(); drawTyping();
+  let first = true;
+  stopMsgs = onSnapshot(query(collection(db, p), orderBy("at"), limitToLast(100)), snap => {
+    const box = $("msgs");
+    const bottom = first || box.scrollHeight - box.scrollTop - box.clientHeight < 80;
+    if (!first && document.hidden) notify(snap.docChanges?.() || []);
+    first = false;
+    lastDocs = snap.docs;
+    drawMsgs();
+    if (bottom) box.scrollTop = box.scrollHeight;
+  }, fail);
+}
+function drawMsgs() {
+  let prev;
+  $("msgs").replaceChildren(...lastDocs.map(d => {
+    const m = d.data();
+    const head = !prev || prev.uid !== m.uid || millis(m.at) - millis(prev.at) > 300000 || !!m.replyTo;
+    prev = m;
+    return render(d, head);
+  }));
+  filterMsgs();
+}
+function render(d, head) {
+  const m = d.data(), mine = m.uid === me.uid, likes = m.likes || [];
+  const row = el("div", "m" + (head ? " head" : ""));
+  row.onclick = () => row.classList.toggle("sel");
+  row.append(head ? avatar(m.name, m.photo) : el("span", "gap"));
+  const body = el("div", "body");
+  if (m.replyTo) body.append(el("div", "quote", "↪ " + m.replyTo.name + ": " + m.replyTo.text));
+  if (head) {
+    const h = el("div"); h.append(el("b", "", m.name),
+      el("small", "", new Date(millis(m.at)).toLocaleString("th-TH", {dateStyle: "short", timeStyle: "short"})));
+    body.append(h);
+  }
+  if (m.text) body.append(el("span", "", m.text));
+  const media = mediaOf({...m, youtube: ytId(m.text)});
+  if (media) body.append(media);
+  if (m.audio?.startsWith("data:audio/")) {
+    const a = el("audio"); a.controls = true; a.src = m.audio; body.append(a);
+  }
+  if (m.edited) body.append(el("small", "", "(แก้ไขแล้ว)"));
+  const toggle = e => {
+    e.stopPropagation();
+    updateDoc(d.ref, {likes: likes.includes(me.uid) ? arrayRemove(me.uid) : arrayUnion(me.uid)}).catch(fail);
+  };
+  if (likes.length) body.append(btn("like", "❤️ " + likes.length, toggle));
+  const tools = el("div", "tools");
+  tools.append(btn("", "❤️", toggle, "กดใจ"),
+    btn("", "↩️", () => setReply({name: m.name, text: (m.text || (m.video ? "วิดีโอ" : m.audio ? "ข้อความเสียง" : "รูปภาพ")).slice(0, 80)}), "ตอบกลับ"));
+  if (mine && m.text) tools.append(btn("", "✏️", () => {
+    const text = prompt("แก้ไขข้อความ", m.text)?.trim();
+    if (text) updateDoc(d.ref, {text: text.slice(0, 2000), edited: true}).catch(fail);
+  }, "แก้ไข"));
+  if (mine || (server && server.owner === me.uid))
+    tools.append(btn("", "🗑️", () => confirm("ลบข้อความนี้?") && deleteDoc(d.ref).catch(fail), "ลบ"));
+  row.append(body, tools);
+  return row;
+}
+function setReply(r) {
+  replyTo = r;
+  $("replying").hidden = !r;
+  $("replying").firstElementChild.textContent = r ? "กำลังตอบกลับ " + r.name : "";
+  if (r) $("text").focus();
+}
+$("cancelReply").onclick = () => setReply(null);
+
+function setTyping(v) {
+  setDoc(doc(db, "users", me.uid), {typing: v}, {merge: true}).catch(() => {});
+}
+$("text").oninput = () => {
+  // แจ้ง "กำลังพิมพ์" เฉพาะในช่องของเซิร์ฟเวอร์
+  if (!server || Date.now() - lastTyped < 3000) return;
+  lastTyped = Date.now();
+  setTyping({path, at: lastTyped});
+};
+
+function send(data) {
+  if (!path) return;
+  if (replyTo) data.replyTo = replyTo;
+  setReply(null);
+  return addDoc(collection(db, path), {
+    ...author(),
+    likes: [], at: serverTimestamp(), ...data
+  }).catch(fail);
+}
+$("form").onsubmit = e => {
+  e.preventDefault();
+  const text = $("text").value.trim();
+  if (text) send({text});
+  $("text").value = "";
+  if (lastTyped) { lastTyped = 0; setTyping(null); }
+};
+$("pic").onclick = () => $("file").click();
+async function shrink(f) {
+  const bmp = await createImageBitmap(f);
+  const k = Math.min(1, 900 / Math.max(bmp.width, bmp.height));
+  const c = el("canvas");
+  c.width = bmp.width * k; c.height = bmp.height * k;
+  c.getContext("2d").drawImage(bmp, 0, 0, c.width, c.height);
+  const image = c.toDataURL("image/jpeg", 0.7);
+  if (image.length > 700000) throw new Error("รูปใหญ่เกินไป");
+  return image;
+}
+$("file").onchange = async () => {
+  const f = $("file").files[0];
+  $("file").value = "";
+  if (!f) return;
+  try {
+    if (f.type.startsWith("video/")) {
+      const target = path;
+      const video = await uploadVideo(f);
+      if (path === target) send({video});
+    } else send({image: await shrink(f)});
+  } catch (e) { fail(e); }
+};
+
+// ---------- วิดีโอและ YouTube ----------
+const ytId = t => t?.match(/(?:youtu\.be\/|youtube\.com\/(?:watch\?(?:\S*&)?v=|shorts\/|live\/|embed\/))([\w-]{11})/)?.[1] || "";
+const isVideo = u => !!u?.startsWith("https://res.cloudinary.com/");
+function mediaOf(m) {
+  if (isVideo(m.video)) {
+    const v = el("video"); v.src = m.video; v.controls = v.playsInline = true; v.preload = "metadata"; return v;
+  }
+  if (/^[\w-]{11}$/.test(m.youtube || "")) {
+    const f = el("iframe", "yt");
+    f.src = "https://www.youtube-nocookie.com/embed/" + m.youtube;
+    f.allow = "fullscreen; encrypted-media; picture-in-picture";
+    f.referrerPolicy = "strict-origin-when-cross-origin"; f.title = "YouTube";
+    return f;
+  }
+  if (m.image?.startsWith("data:image/")) return picture(m.image);
+  return null;
+}
+function thumb(m) {
+  if (m.youtube) { const i = el("img"); i.src = `https://i.ytimg.com/vi/${m.youtube}/hqdefault.jpg`; i.alt = ""; return i; }
+  if (isVideo(m.video)) { const i = el("img"); i.src = m.video.replace(/\.\w+$/, ".jpg"); i.alt = ""; return i; }
+  return m.image ? picture(m.image) : el("div", "tile", m.caption);
+}
+async function uploadVideo(f) {
+  const c = config.cloudinary;
+  if (!c?.cloudName || !c?.uploadPreset) throw new Error("ยังไม่ได้ตั้งค่า cloudinary ใน config.js");
+  if (f.size > 100 * 1024 * 1024) throw new Error("วิดีโอต้องไม่เกิน 100 MB");
+  const form = new FormData();
+  form.append("file", f); form.append("upload_preset", c.uploadPreset);
+  const title = $("title").textContent;
+  $("title").textContent = "⏳ กำลังอัปโหลดวิดีโอ...";
+  try {
+    const res = await fetch(`https://api.cloudinary.com/v1_1/${encodeURIComponent(c.cloudName)}/video/upload`, {method: "POST", body: form});
+    const data = await res.json();
+    if (!res.ok) throw new Error(data.error?.message || "อัปโหลดไม่สำเร็จ");
+    return data.secure_url;
+  } finally { $("title").textContent = title; }
+}
+
+function composer() {
+  const box = el("div", "post"), pad = el("form");
+  pad.style.flexDirection = "column";
+  const text = el("textarea"), info = el("small"), bar = el("div", "row");
+  text.placeholder = "คิดอะไรอยู่? (วางลิงก์ YouTube ได้)"; text.maxLength = 2000; text.rows = 3;
+  let file = null;
+  const choose = accept => {
+    $("upload").accept = accept;
+    $("upload").onchange = () => { file = $("upload").files[0] || null; $("upload").value = ""; info.textContent = file ? "แนบแล้ว: " + file.name : ""; };
+    $("upload").click();
+  };
+  const go = el("button", "primary", "โพสต์");
+  bar.append(btn("", "🖼️ รูป", () => choose("image/*")), btn("", "🎬 วิดีโอ", () => choose("video/*")), el("span", "grow"), go);
+  pad.append(text, info, bar); box.append(pad);
+  pad.onsubmit = async e => {
+    e.preventDefault();
+    const caption = text.value.trim();
+    if (!caption && !file) return;
+    go.disabled = true;
+    try {
+      const data = {...author(), caption, likes: [], at: serverTimestamp()};
+      if (file?.type.startsWith("video/")) data.video = await uploadVideo(file);
+      else if (file) data.image = await shrink(file);
+      else if (ytId(caption)) data.youtube = ytId(caption);
+      await addDoc(collection(db, "posts"), data);
+      text.value = ""; info.textContent = ""; file = null;
+    } catch (e) { fail(e); }
+    go.disabled = false;
+  };
+  return box;
+}
+
+function showVideos() {
+  const col = enterSocial("videos", "วิดีโอ");
+  col.style.maxWidth = "900px";
+  const search = el("input"), player = el("div"), grid = el("div", "videos");
+  search.placeholder = "🔍 ค้นหาวิดีโอ"; search.type = "search";
+  col.append(search, player, grid);
+  let docs = [], opened, card;
+  const draw = () => {
+    const q = search.value.trim().toLowerCase();
+    grid.replaceChildren(...docs.filter(d => (d.data().caption + " " + d.data().name).toLowerCase().includes(q)).map(d => {
+      const m = d.data();
+      const b = btn("", "", () => { opened = d.id; card = postCard(d); player.replaceChildren(card); player.scrollIntoView(); });
+      b.append(thumb(m), el("div", "", m.caption || "วิดีโอ"), el("small", "", m.name));
+      return b;
+    }));
+  };
+  search.oninput = draw;
+  socialStops.push(onSnapshot(query(collection(db, "posts"), orderBy("at"), limitToLast(100)), snap => {
+    docs = [...snap.docs].reverse().filter(d => d.data().video || d.data().youtube);
+    draw();
+    const now = docs.find(d => d.id === opened);
+    if (now) card.update(now.data()); else player.replaceChildren();
+  }, fail));
+}
+
+// ---------- ส่วนแบบ IG ----------
+let view = null, socialStops = [];
+const myPhoto = () => users[me.uid]?.avatar || me.photoURL || "";
+const author = () => ({uid: me.uid, name: me.displayName || "ไม่มีชื่อ", photo: myPhoto()});
+const picture = src => { const i = el("img"); i.src = src?.startsWith("data:image/") ? src : ""; i.alt = "รูป"; return i; };
+
+function leaveSocial() {
+  socialStops.forEach(f => f()); socialStops = [];
+  view = null;
+  $("social").hidden = true; $("msgs").hidden = $("typing").hidden = false;
+  $("social").replaceChildren();
+}
+function enterSocial(name, title) {
+  selectServer(null);
+  view = name;
+  $("social").scrollTop = 0;
+  $("social").hidden = false; $("msgs").hidden = $("typing").hidden = true;
+  $("title").textContent = title;
+  $("nav").classList.remove("open");
+  drawRail(); drawList();
+  const col = el("div", "col");
+  $("social").append(col);
+  return col;
+}
+function upload(collectionName, withCaption) {
+  $("upload").accept = "image/*";
+  $("upload").onchange = async () => {
+    const f = $("upload").files[0];
+    $("upload").value = "";
+    if (!f) return;
+    try {
+      const image = await shrink(f);
+      const data = {...author(), image, at: serverTimestamp()};
+      if (withCaption) {
+        const caption = prompt("คำบรรยาย (เว้นว่างได้)");
+        if (caption === null) return;
+        data.caption = caption.slice(0, 2000); data.likes = [];
+      }
+      await addDoc(collection(db, collectionName), data);
+    } catch (e) { fail(e); }
+  };
+  $("upload").click();
+}
+function showStory(d) {
+  const m = d.data(), v = $("viewer");
+  v.replaceChildren(el("b", "", m.name), picture(m.image), btn("", "ปิด", () => v.hidden = true));
+  if (m.uid === me.uid) v.append(btn("link", "ลบสตอรี่", () => { v.hidden = true; deleteDoc(d.ref).catch(fail); }));
+  v.hidden = false;
+}
+
+function postCard(d) {
+  const m = d.data(), card = el("div", "post");
+  const top = el("div", "row");
+  top.append(avatar(m.name, m.photo), btn("link grow", m.name, () => showProfile(m.uid)));
+  if (m.uid === me.uid) top.append(btn("link", "🗑️", () => confirm("ลบโพสต์นี้?") && deleteDoc(d.ref).catch(fail), "ลบโพสต์"));
+  let likes = m.likes || [];
+  const toggle = () => updateDoc(d.ref, {likes: likes.includes(me.uid) ? arrayRemove(me.uid) : arrayUnion(me.uid)}).catch(fail);
+  const like = btn("link", "", toggle, "ถูกใจ");
+  card.update = data => {
+    likes = data.likes || [];
+    like.textContent = (likes.includes(me.uid) ? "❤️ " : "🤍 ") + likes.length;
+  };
+  card.update(m);
+  const media = mediaOf(m);
+  if (media?.tagName === "IMG") media.ondblclick = () => likes.includes(me.uid) || toggle();
+  const box = el("div"); box.hidden = true;
+  const list = el("div");
+  const form = el("form"), input = el("input");
+  input.placeholder = "เพิ่มความคิดเห็น..."; input.maxLength = 500; input.style.flex = 1; input.style.minWidth = 0;
+  form.append(input, el("button", "", "ส่ง"));
+  box.append(list, form);
+  const comments = collection(db, "posts", d.id, "comments");
+  let listening = false;
+  form.onsubmit = e => {
+    e.preventDefault();
+    const text = input.value.trim();
+    input.value = "";
+    if (text) addDoc(comments, {...author(), text, at: serverTimestamp()}).catch(fail);
+  };
+  const talk = btn("link", "💬 ความคิดเห็น", () => {
+    box.hidden = !box.hidden;
+    if (listening) return;
+    listening = true;
+    socialStops.push(onSnapshot(query(comments, orderBy("at"), limitToLast(50)), snap => {
+      list.replaceChildren(...snap.docs.map(c => {
+        const x = c.data(), p = el("p");
+        p.append(el("b", "", x.name + " "), el("span", "", x.text));
+        if (x.uid === me.uid) p.append(btn("link", "✕", () => deleteDoc(c.ref).catch(fail), "ลบความคิดเห็น"));
+        return p;
+      }));
+    }, fail));
+  });
+  const repost = btn("link", "🔁 รีโพสต์", () => {
+    if (!confirm("รีโพสต์ลงหน้าฟีดของคุณ?")) return;
+    const data = {...author(), caption: m.caption || "", from: m.from || m.name, likes: [], at: serverTimestamp()};
+    for (const k of ["image", "video", "youtube"]) if (m[k]) data[k] = m[k];
+    addDoc(collection(db, "posts"), data).catch(fail);
+  });
+  const actions = el("div", "row"); actions.append(like, talk, repost);
+  card.append(top);
+  if (m.from) card.append(el("p", "", "🔁 รีโพสต์จาก " + m.from));
+  if (m.caption) card.append(el("p", "", m.caption));
+  if (media) card.append(media);
+  card.append(actions, box);
+  card.search = `${m.name} ${m.caption || ""}`.toLowerCase();
+  return card;
+}
+
+function showFeed() {
+  const col = enterSocial("feed", "ฟีด");
+  const stories = el("div", "stories"), posts = el("div", "col");
+  const search = el("input");
+  search.type = "search"; search.placeholder = "🔍 ค้นหาโพสต์หรือ #แฮชแท็ก";
+  col.append(stories, composer(), search, posts);
+  const add = btn("story", "", () => upload("stories", false));
+  const filter = () => cards.forEach(c => c.hidden = !c.search.includes(search.value.trim().toLowerCase()));
+  search.oninput = filter;
+  add.append(el("span", "av", "＋"), el("span", "", "เพิ่มสตอรี่"));
+  stories.append(add);
+  const since = new Date(Date.now() - 86400000);
+  socialStops.push(onSnapshot(query(collection(db, "stories"), where("at", ">", since), orderBy("at"), limitToLast(30)), snap => {
+    stories.replaceChildren(add, ...[...snap.docs].reverse().map(d => {
+      const m = d.data(), b = btn("story", "", () => showStory(d));
+      b.append(avatar(m.name, m.photo), el("span", "", m.name));
+      return b;
+    }));
+  }, fail));
+  const cards = new Map();
+  let order = "";
+  socialStops.push(onSnapshot(query(collection(db, "posts"), orderBy("at"), limitToLast(20)), snap => {
+    const docs = [...snap.docs].reverse();
+    for (const d of docs) cards.has(d.id) ? cards.get(d.id).update(d.data()) : cards.set(d.id, postCard(d));
+    // จัดเรียงใหม่เฉพาะตอนมีโพสต์เพิ่มหรือลบ จะได้ไม่หลุดจากช่องพิมพ์
+    const next = docs.map(d => d.id).join();
+    if (next !== order) { order = next; posts.replaceChildren(...docs.map(d => cards.get(d.id))); }
+    filter();
+  }, fail));
+}
+
+function showProfile(id) {
+  const col = enterSocial("profile", "โปรไฟล์");
+  const head = el("div", "col stats"), grid = el("div", "grid"), one = el("div");
+  col.append(head, grid, one);
+  let count = 0;
+  function drawHead() {
+    const u = users[id] || {name: "..."}, mine = id === me.uid;
+    const following = users[me.uid]?.following || [];
+    const followers = Object.values(users).filter(x => x.following?.includes(id)).length;
+    const who = el("div"); who.style.cssText = "display:flex;justify-content:center"; who.append(avatar(u.name, u.avatar || u.photo));
+    head.replaceChildren(who, el("b", "", u.name),
+      el("div", "", `${count} โพสต์ · ${followers} ผู้ติดตาม · กำลังติดตาม ${(u.following || []).length}`),
+      el("div", "", u.bio || ""));
+    const save = data => setDoc(doc(db, "users", me.uid), data, {merge: true}).catch(fail);
+    if (mine) head.append(btn("", "เปลี่ยนชื่อ", async () => {
+      const name = prompt("ชื่อที่แสดง", u.name)?.trim().slice(0, 30);
+      if (!name) return;
+      try { await updateProfile(auth.currentUser, {displayName: name}); await save({name}); drawHead(); } catch (e) { fail(e); }
+    }), btn("", "เปลี่ยนรูปโปรไฟล์", () => {
+      $("upload").accept = "image/*";
+      $("upload").onchange = async () => {
+        const f = $("upload").files[0];
+        $("upload").value = "";
+        if (!f) return;
+        try {
+          const bmp = await createImageBitmap(f), side = Math.min(bmp.width, bmp.height), c = el("canvas");
+          c.width = c.height = 128;
+          c.getContext("2d").drawImage(bmp, (bmp.width - side) / 2, (bmp.height - side) / 2, side, side, 0, 0, 128, 128);
+          await save({avatar: c.toDataURL("image/jpeg", 0.8)});
+        } catch (e) { fail(e); }
+      };
+      $("upload").click();
+    }), btn("", "แก้ไขคำแนะนำตัว", () => {
+      const bio = prompt("คำแนะนำตัว", u.bio || "");
+      if (bio !== null) save({bio: bio.slice(0, 150)});
+    }));
+    else head.append(
+      btn("primary", following.includes(id) ? "เลิกติดตาม" : "ติดตาม", () => save({following: following.includes(id) ? arrayRemove(id) : arrayUnion(id)})),
+      btn("", "ส่งข้อความ", () => {
+        selectServer(null);
+        open(`dms/${[me.uid, id].sort().join("_")}/messages`, "@ " + u.name);
+      }));
+  }
+  drawHead();
+  socialStops.push(onSnapshot(doc(db, "users", me.uid), drawHead));
+  socialStops.push(onSnapshot(doc(db, "users", id), snap => { if (snap.data()) users[id] = snap.data(); drawHead(); }));
+  let opened, stopCard;
+  socialStops.push(onSnapshot(query(collection(db, "posts"), where("uid", "==", id)), snap => {
+    const docs = [...snap.docs].sort((a, b) => millis(b.data().at) - millis(a.data().at));
+    count = docs.length; drawHead();
+    grid.replaceChildren(...docs.map(d => {
+      const img = thumb(d.data());
+      img.onclick = () => { opened = d.id; stopCard = postCard(d); one.replaceChildren(stopCard); one.scrollIntoView(); };
+      return img;
+    }));
+    const now = docs.find(d => d.id === opened);
+    if (now) stopCard.update(now.data()); else one.replaceChildren();
+  }, fail));
+}
+
+addEventListener("pagehide", () => voice?.leave());
+
+// ---------- อีโมจิ ค้นหา แจ้งเตือน ข้อความเสียง ----------
+$("emojis").append(...[..."😀😂🥹😍😎🤔😭😡👍👎👏🙏🔥🎉💯🖤🤍✨"].map(e => btn("", e, () => {
+  $("text").setRangeText(e, $("text").selectionStart, $("text").selectionEnd, "end");
+  $("text").focus();
+})));
+$("emo").onclick = () => $("emojis").hidden = !$("emojis").hidden;
+
+function filterMsgs() {
+  const q = $("search").value.trim().toLowerCase();
+  [...$("msgs").children].forEach(row => row.hidden = !!q && !row.querySelector(".body").textContent.toLowerCase().includes(q));
+}
+$("search").oninput = filterMsgs;
+$("findBtn").onclick = () => {
+  $("search").hidden = !$("search").hidden;
+  $("search").value = ""; filterMsgs();
+  if (!$("search").hidden) $("search").focus();
+};
+
+let unread = 0;
+function notify(changes) {
+  for (const c of changes) {
+    const m = c.doc.data();
+    if (c.type !== "added" || m.uid === me.uid) continue;
+    document.title = `(${++unread}) FAN`;
+    if (window.Notification?.permission === "granted") {
+      try { new Notification(m.name, {body: m.text || "ส่งไฟล์มา", icon: "fan.jpg"}); } catch {}
+    }
+  }
+}
+document.addEventListener("visibilitychange", () => { if (!document.hidden) { unread = 0; document.title = "FAN"; } });
+$("bell").onclick = async () => {
+  if (!window.Notification) return alert("เบราว์เซอร์นี้ไม่รองรับการแจ้งเตือน");
+  const ok = await Notification.requestPermission() === "granted";
+  alert(ok ? "เปิดแจ้งเตือนของห้องที่เปิดอยู่แล้ว" : "ยังไม่ได้อนุญาตการแจ้งเตือน");
+};
+
+let recorder = null, starting = false;
+function stopRecording(cancel) {
+  if (!recorder) return;
+  if (cancel) recorder.cancelled = true;
+  if (recorder.state !== "inactive") recorder.stop();
+  recorder = null;
+  $("mic").classList.remove("rec");
+}
+$("mic").onclick = async () => {
+  if (recorder) return stopRecording(false);
+  if (starting || !path) return;
+  starting = true;
+  const target = path;
+  let stream;
+  try {
+    stream = await navigator.mediaDevices.getUserMedia({audio: {echoCancellation: true, noiseSuppression: true, autoGainControl: true}});
+    if (path !== target) return stream.getTracks().forEach(t => t.stop());
+    const r = recorder = new MediaRecorder(stream, {audioBitsPerSecond: 32000}), parts = [];
+    const limit = setTimeout(() => recorder === r && stopRecording(false), 60000);
+    r.ondataavailable = e => parts.push(e.data);
+    r.onstop = () => {
+      clearTimeout(limit);
+      stream.getTracks().forEach(t => t.stop());
+      if (r.cancelled) return;
+      const reader = new FileReader();
+      reader.onload = () => {
+        if (path !== target) return;
+        if (reader.result.length > 700000) return alert("คลิปเสียงยาวเกินไป");
+        send({audio: reader.result});
+      };
+      reader.readAsDataURL(new Blob(parts, {type: r.mimeType.split(";")[0]}));
+    };
+    r.start();
+    $("mic").classList.add("rec");
+  } catch (e) {
+    stream?.getTracks().forEach(t => t.stop());
+    fail(new Error("อัดเสียงไม่ได้ ตรวจสิทธิ์ไมโครโฟน (" + e.message + ")"));
+  } finally { starting = false; }
+};
+
+onAuthStateChanged(auth, async user => {
+  stops.forEach(s => s()); stops = []; stopChannels?.(); clearInterval(beat);
+  leaveSocial(); $("viewer").hidden = true;
+  voice?.leave(); voice = null;
+  me = user; users = {}; servers = []; server = null; channels = [];
+  close();
+  const ok = !!user && verified(user);
+  $("login").hidden = ok;
+  $("app").hidden = !ok;
+  $("authForm").hidden = !!user;
+  $("verify").hidden = !user || ok;
+  $("vmail").textContent = user?.email || "";
+  say("");
+  if (!ok) return;
+  $("authForm").reset();
+  voice = createVoice({db, me: me.uid, panel: $("voice"), onError: fail,
+    fs: {collection, doc, getDoc, setDoc, addDoc, deleteDoc, onSnapshot, serverTimestamp}});
+  const ping = () => setDoc(doc(db, "users", me.uid),
+    {name: me.displayName || "ไม่มีชื่อ", photo: me.photoURL || "", seen: serverTimestamp()}, {merge: true}).catch(fail);
+  await ping();
+  let tick = 0;
+  beat = setInterval(() => {
+    if (++tick % 20 === 0) ping();
+    drawTyping();
+    if (tick % 10 === 0) { drawList(); drawMembers(); }
+  }, 3000);
+  stops.push(onSnapshot(collection(db, "users"), s => {
+    users = Object.fromEntries(s.docs.map(d => [d.id, d.data()]));
+    drawList(); drawMembers(); drawMe(); drawTyping();
+  }, fail));
+  stops.push(onSnapshot(query(collection(db, "servers"), where("members", "array-contains", me.uid)), s => {
+    servers = s.docs.map(d => ({id: d.id, ...d.data()}));
+    if (server) {
+      server = servers.find(v => v.id === server.id) || null;
+      if (!server) return selectServer(null);
+    }
+    redraw();
+  }, fail));
+  redraw();
+  showFeed();
+});
+</script>
+</body>
+</html>
